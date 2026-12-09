@@ -125,6 +125,19 @@ button{font:inherit;cursor:pointer}
 #intro .intro-lockup{display:flex;align-items:center;justify-content:center;gap:10px;flex:none;margin:8px auto 12px}
 #intro .intro-lockup img{display:block;width:clamp(48px,13vw,58px);height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
 #intro .st{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;overflow:auto;scrollbar-width:thin}
+#intro[data-page="1"] .st{justify-content:center}
+#intro[data-page="1"] .intro-lockup{position:relative;z-index:1;margin:8px auto 4px;transform:translateY(calc(0px - clamp(70px,16vh,120px)))}
+#intro[data-page="1"] .intro-lockup img{width:clamp(52px,15vw,64px);opacity:0;animation:up .8s .2s forwards}
+#intro[data-page="1"] .forge-name{opacity:0;animation:up .8s .9s forwards}
+.wm{text-align:center}
+.wm .vam-signature{display:block;width:min(78vw,320px);height:auto;margin:0 auto;filter:drop-shadow(0 7px 18px rgba(0,160,210,.28));opacity:0;animation:up .8s .2s forwards}
+.wm svg{width:100%;max-width:320px;margin:14px auto 0;display:block}
+.wm path{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s 1s ease-in forwards}
+.wm circle{fill:#e97132;stroke:#fff;stroke-width:1.5;opacity:0}
+.wm .d1{animation:pop .3s 2.9s forwards}.wm .d2{animation:pop .3s 3.4s forwards}
+@keyframes pop{to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
 #intro h2{font-size:24px;line-height:1.2;margin:0}#intro h3{font-size:15px;line-height:1.25;margin:2px 0 0}#intro p{font-size:14px;line-height:1.4;margin:0}
 #intro .intro-lead{font-size:15px;color:#e5f1fb}
 #intro .intro-cards{display:grid;gap:7px}
@@ -136,8 +149,6 @@ button{font:inherit;cursor:pointer}
 #intro .intro-close{font-size:15px;font-weight:800;color:#fff}
 #intro .forge-name{position:relative;font-size:clamp(25px,6vw,32px);font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#fff,#bfe3f4);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:0 6px 20px rgba(0,0,0,.2)}
 #intro .forge-name:after{content:'';position:absolute;left:2px;right:5px;bottom:-8px;height:3px;border-radius:3px;background:linear-gradient(90deg,#00a0d2,#e97132)}
-#intro .progress{display:flex;align-items:center;justify-content:center;gap:5px;color:#d4e4f2}
-#intro .page-count{font-size:11px;letter-spacing:.3px;opacity:.8}
 #intro .dots{display:flex;gap:2px;justify-content:center;position:relative;z-index:2}
 #intro .dt{width:28px;height:28px;border:0;background:transparent;padding:0;position:relative;cursor:pointer}
 #intro .dt:after{content:'';position:absolute;left:10px;top:10px;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}#intro .dt.on:after{background:#fff}
@@ -148,14 +159,14 @@ button{font:inherit;cursor:pointer}
 #intro.is-exiting .in{opacity:0;transition:opacity .45s ease}
 .intro-transition{position:fixed;inset:0;z-index:51;overflow:hidden;pointer-events:none}
 .intro-curtain{position:absolute;inset:0;background:#05070a;opacity:0;animation:transitionCurtain 2.17s linear forwards}
-.transition-mark{position:fixed;z-index:1;display:block;height:auto;opacity:1;transform-origin:center;animation:workerZoom 1.75s .42s cubic-bezier(.35,.05,.65,.95) forwards}
+.transition-mark{position:fixed;z-index:1;display:block;height:auto;opacity:1;transform-origin:center;animation:workerZoom 2.5s linear forwards}
 @keyframes transitionCurtain{0%{opacity:0}20%{opacity:1}100%{opacity:1}}
-@keyframes workerZoom{0%{transform:scale(1);opacity:1}18%{transform:scale(1.13);opacity:1}28%{transform:scale(1);opacity:1}100%{transform:scale(var(--zoom-scale,18));opacity:1}}
+@keyframes workerZoom{0%{transform:translate(0,0) scale(1);opacity:1}40%{transform:translate(var(--fly-x,0px),var(--fly-y,0px)) scale(1);opacity:1;animation-timing-function:cubic-bezier(.22,.61,.36,1)}46%{transform:translate(var(--fly-x,0px),var(--fly-y,0px)) scale(1.13);opacity:1;animation-timing-function:ease-in-out}52%{transform:translate(var(--fly-x,0px),var(--fly-y,0px)) scale(1);opacity:1;animation-timing-function:ease-in}100%{transform:translate(var(--fly-x,0px),var(--fly-y,0px)) scale(var(--zoom-scale,18));opacity:1}}
 @keyframes menuFromBlack{from{opacity:0;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
 #app.is-entering{opacity:0}
 #app.is-revealing{animation:menuFromBlack .9s ease-out both}
-@media(prefers-reduced-motion:reduce){#intro .in{transition:none}.intro-curtain{animation:none;opacity:0}.transition-mark{animation:none;opacity:1}}
-@media(max-height:500px){#intro .in{padding-top:8px}#intro .intro-lockup{margin:4px auto 8px}#intro .intro-lockup img{width:42px}#intro .st{justify-content:flex-start;gap:7px}#intro h2{font-size:21px}#intro .intro-card{padding:6px 8px}#intro .intro-card-icon{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#intro .in{transition:none}.wm .vam-signature,#intro[data-page="1"] .intro-lockup img,#intro[data-page="1"] .forge-name{animation:none;opacity:1}.wm path{animation:none;stroke-dashoffset:0}.wm circle{animation:none;opacity:1}.intro-curtain{animation:none;opacity:0}.transition-mark{animation:none;opacity:1}}
+@media(max-height:500px){#intro .in{padding-top:8px}#intro .intro-lockup{margin:4px auto 8px}#intro .intro-lockup img{width:42px}#intro[data-page="1"] .intro-lockup img{width:46px}#intro[data-page="1"] .intro-lockup{transform:translateY(calc(0px - clamp(60px,16vh,90px)))}#intro[data-page="1"] .st{justify-content:center;gap:7px}#intro:not([data-page="1"]) .st{justify-content:flex-start;gap:7px}#intro h2{font-size:21px}#intro .intro-card{padding:6px 8px}#intro .intro-card-icon{font-size:16px}.wm .vam-signature{width:min(50vw,180px)}.wm svg{max-width:180px;margin-top:4px}}
 .md{display:inline-flex;width:38px;height:38px;border-radius:50%;border:3px solid var(--c);align-items:center;justify-content:center;font-size:18px;background:#fff;flex:none}.md.sm{width:26px;height:26px;border-width:2px;font-size:13px}
 .rack{display:flex;flex-wrap:wrap;gap:4px;cursor:pointer}.rack.big{gap:8px;cursor:default;margin:12px 0}.card.show{background:linear-gradient(160deg,#0f1c5c,#172983 60%,#126ab3);color:#fff;border:0}
 .top{display:flex;gap:8px;align-items:center}
@@ -1026,12 +1037,13 @@ function end(){const fail=R.hearts<=0,pct=Math.round(R.ok/R.qs.length*100);
  ${R.miss.length?`<div class="card"><b>Added to Practice Hub</b>${R.miss.map(q=>`<p><small>${q.g?'Make-up graph anomaly':esc(q.q)}</small><br><b>${esc(correct(q))}</b></p>`).join('')}</div>`:'<div class="card">Perfect run. 🎯</div>'}
  <button class="btn" onclick="home()">Back to home</button>`}
 /* ===== INTRO / WHAT IS THIS APP ===== */
-const INTRO_KEY=CFG.store+'_intro_v2';
+const INTRO_KEY=CFG.store+'_intro_v3';
 function showIntro(done){
  const old=$('intro');if(old)old.remove();
  const el=document.createElement('div');el.id='intro';document.body.appendChild(el);let i=0,timer=null;
  const logo='<img src="FORGE_mark.png" alt="FORGE worker mark">';
  const slides=[
+  `<div class="wm"><img class="vam-signature" src="VAM_logo.png" alt="VAM"><svg viewBox="0 0 320 120" aria-hidden="true"><rect x="10" y="14.8" width="280" height="16.4" fill="#2fbf71" opacity=".28"/><line x1="10" x2="290" y1="105" y2="105" stroke="#fff" stroke-opacity=".35"/><line x1="284.5" x2="284.5" y1="10" y2="105" stroke="#7be0a4" stroke-dasharray="3 3" opacity=".8"/><path d="M10 103.4 L213 103.4 L229.6 101.7 L262.5 97.6 L284.5 75.5 L287.2 23"/><circle class="d1" cx="284.5" cy="75.5" r="4.5"/><circle class="d2" cx="287.2" cy="23" r="4.5"/></svg></div>`,
   `<section aria-labelledby="intro-title"><h2 id="intro-title">Welcome to FORGE</h2><p class="intro-lead">Short daily learning strengthens knowledge of the VAM Book.</p><h3>How it works</h3><div class="intro-cards">
    <article class="intro-card"><span class="intro-card-icon" aria-hidden="true">📘</span><div><b>Daily Challenge</b><p>Five questions with technical graphs and operational scenarios.</p></div></article>
    <article class="intro-card"><span class="intro-card-icon" aria-hidden="true">🎯</span><div><b>Focused practice</b><p>Practice chapters or revisit areas for improvement.</p></div></article>
@@ -1045,7 +1057,8 @@ function showIntro(done){
  const last=slides.length-1;
  function draw(){clearTimeout(timer);
   el.dataset.page=String(i+1);
-  el.innerHTML=`<div class="in"><div class="intro-lockup">${logo}<span class="forge-name">FORGE</span></div><div class="st">${slides[i]}</div><div class="progress"><span class="page-count">Page ${i+1} of ${slides.length}</span><div class="dots" role="group" aria-label="Introduction pages">${slides.map((_,k)=>`<button class="dt${k===i?' on':''}" data-k="${k}" aria-label="Go to page ${k+1}"${k===i?' aria-current="page"':''}></button>`).join('')}</div></div>
+  const lockup=`<div class="intro-lockup">${logo}<span class="forge-name">FORGE</span></div>`,content=`<div class="st">${slides[i]}</div>`;
+  el.innerHTML=`<div class="in">${i===0?content+lockup:lockup+content}<div class="dots" role="group" aria-label="Introduction pages">${slides.map((_,k)=>`<button class="dt${k===i?' on':''}" data-k="${k}" aria-label="Go to page ${k+1}"${k===i?' aria-current="page"':''}></button>`).join('')}</div>
   <div class="bt"><button class="btn" id="inx">${i===last?'Get Started':'Next'}</button>${i===last?'<button class="sk" aria-hidden="true" tabindex="-1" style="visibility:hidden">Skip intro</button>':'<button class="sk" id="isk">Skip intro</button>'}</div></div>`;
   el.querySelectorAll('.dt').forEach(d=>d.onclick=()=>{i=+d.dataset.k;draw()});$('inx').onclick=()=>{if(i===last)fin();else{i++;draw()}};const sk=$('isk');if(sk)sk.onclick=fin;
   }
@@ -1053,9 +1066,10 @@ function showIntro(done){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){lsSet(INTRO_KEY,'1');el.remove();if(done)done();return}
   const source=el.querySelector('.intro-lockup img'),rect=source.getBoundingClientRect(),transition=document.createElement('div');
   const zoomScale=Math.max(window.innerWidth/rect.width,window.innerHeight/rect.height)*1.25;
+  const flyX=window.innerWidth/2-(rect.left+rect.width/2),flyY=window.innerHeight/2-(rect.top+rect.height/2);
   $('app').classList.add('is-entering');document.body.classList.add('is-transitioning');el.classList.add('is-exiting');transition.className='intro-transition';
   transition.innerHTML='<div class="intro-curtain"></div><img class="transition-mark" src="FORGE_mark.png" alt="">';const mark=transition.querySelector('.transition-mark');
-  mark.style.left=rect.left+'px';mark.style.top=rect.top+'px';mark.style.width=rect.width+'px';mark.style.setProperty('--zoom-scale',zoomScale);
+  mark.style.left=rect.left+'px';mark.style.top=rect.top+'px';mark.style.width=rect.width+'px';mark.style.setProperty('--fly-x',flyX+'px');mark.style.setProperty('--fly-y',flyY+'px');mark.style.setProperty('--zoom-scale',zoomScale);
   el.appendChild(transition);
   let finished=false;const app=$('app'),finish=()=>{if(finished)return;finished=true;clearTimeout(timer);app.classList.remove('is-entering');lsSet(INTRO_KEY,'1');el.remove();
    const revealEnd=e=>{if(e.target!==app)return;app.classList.remove('is-revealing');document.body.classList.remove('is-transitioning');app.removeEventListener('animationend',revealEnd)};
